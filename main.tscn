@@ -1,0 +1,161 @@
+[gd_scene load_steps=2 format=3 uid="uid://62nmobmhdmq4"]
+
+[ext_resource type="Script" uid="uid://d0htpvx3l56v2" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[center][color=\"yellow\"][font_size=24]Tempest Cat's Reworked
+\"NewAutoStartGenerator\"[/font_size][/color]
+
+A .py script originally from 참치는바다로
+For proper instructions, please check the README
+that came with this program. Thank you!
+"
+fit_content = true
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="btnStory" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Select Story CSV file"
+
+[node name="lblStory" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+text = "STORY FILE NAME"
+horizontal_alignment = 1
+
+[node name="inpChapterName" type="LineEdit" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+placeholder_text = "Write your Chapter Name"
+
+[node name="inpChapterID" type="LineEdit" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Write your Chapter ID Number"
+
+[node name="inpEpisodeID" type="LineEdit" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Write your Episode ID Number"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Pre or Post?"
+
+[node name="OptionButton" type="OptionButton" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Pre"
+popup/item_0/id = 0
+popup/item_1/text = "Post"
+popup/item_1/id = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="btnDictionary" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Select Dictionary CSV file"
+
+[node name="lblDictionary" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+text = "DICTIONARY FILE NAME"
+horizontal_alignment = 1
+
+[node name="btnLocation" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Select your File Directory for Conversion"
+
+[node name="lblLocation" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+text = "OUTPUT DIRECTORY"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="btnConvert" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "CONVERT CSV TO XML"
+
+[node name="lblError" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Select a File"
+ok_button_text = "Select"
+dialog_hide_on_ok = true
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.csv")
+use_native_dialog = true
+
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/btnStory" to="." method="_on_btn_story_pressed"]
+[connection signal="item_selected" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer3/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer2/btnDictionary" to="." method="_on_btn_dictionary_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/btnLocation" to="." method="_on_btn_location_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/btnConvert" to="." method="_on_btn_convert_pressed"]
+[connection signal="dir_selected" from="FileDialog" to="." method="_on_file_dialog_dir_selected"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
